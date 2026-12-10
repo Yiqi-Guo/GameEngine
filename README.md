@@ -4,7 +4,7 @@
 
 I have placed HM3, HM4, and HM5 in the same solution now, so there are quite a few projects involved. Consequently, there are numerous configuration steps required, which increases the likelihood of errors, such as file dependency issues, that might prevent the program from running properly.
 
- Therefore, for convenience in testing, you can directly run (double-click) the corresponding executable files that I have compiled on my computer for each homework, located in the folder:  `x64\Debug\` (in the repository root)
+ Therefore, for convenience in testing, you can directly run (double-click) the corresponding executable files that I have compiled on my computer for each homework, located in the folder:  `x64\Release\` (in the repository root)
 
 ### Description and Instruction:
 
@@ -76,7 +76,7 @@ For each game project, first repeat the same operations as with the Game Engine 
 
 1. Right click on each project and select `Build`;
 
-2. Open the folder and navigate to: `x64\Debug` (in the repository root);
+2. Open the folder and navigate to: `x64\Release` (in the repository root; `x64\Debug` for a Debug build);
 
 3. Double click the corresponding `.exe` file.
 
