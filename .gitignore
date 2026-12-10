@@ -43,7 +43,14 @@
 # private_main.cpp
 
 # Static Library Setup
-x64/
+# Build output: ignore intermediate folders, but keep the prebuilt executables and runtime DLLs
+*/x64/
+/x64/*
+!/x64/Debug/
+/x64/Debug/*
+!/x64/Debug/*.exe
+!/x64/Debug/SDL2.dll
+!/x64/Debug/libzmq-mt-4_3_5.dll
 *.user
 !Resources/Libs/SDL2-2.30.6/lib/x64/
 

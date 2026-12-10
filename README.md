@@ -2,16 +2,9 @@
 
 ##### **Preface:**
 
-HM3, HM4, and HM5 are all in one Visual Studio solution (`GameEngine.sln`):
+I have placed HM3, HM4, and HM5 in the same solution now, so there are quite a few projects involved. Consequently, there are numerous configuration steps required, which increases the likelihood of errors, such as file dependency issues, that might prevent the program from running properly.
 
-| Project | Type | Description |
-|---|---|---|
-| `GameEngineLib` | Static library | The game engine (`include/` + `src/`) |
-| `Server` / `Client` | Application | Networked platformer (HM3, HM4, HM5 replay) |
-| `SnakeGame` | Application | Second game (HM5) |
-| `SpaceInvader` | Application | Third game (HM5) |
-
-Third-party libraries (SDL2 2.30.6 and ZeroMQ 4.3.5) are bundled in `Resources/Libs`, and all include/library paths are already configured in the project files, so no manual setup is needed. Compiled executables are not included in this repository; build them as described in [Compiling and Running](#compiling-and-running).
+ Therefore, for convenience in testing, you can directly run (double-click) the corresponding executable files that I have compiled on my computer for each homework, located in the folder:  `x64\Debug\` (in the repository root)
 
 ### Description and Instruction:
 
@@ -43,29 +36,47 @@ Files:
 
    Press `Left Arrow` and `Right Arrow` to move horizontally, and press ` Space` to shoot in order to eliminate aliens. If you fail to eliminate all the aliens before they descend to the spaceship's level, the game is over.
 
-### Compiling and Running
+### Manual Compiling and Running Using Visual Studio Solution:
 
-Requirements: Windows and Visual Studio 2022 with the "Desktop development with C++" workload (toolset v143).
+#### Step 1: Open (Double Click) the `GameEngine.sln` file with Visual Studio 2022
 
-#### Step 1: Open the solution
+#### Step 2: Configure the Game Engine
 
-Open `GameEngine.sln` in Visual Studio 2022 and select the **Debug | x64** configuration in the toolbar. (Only Debug | x64 is set up to find the engine library.)
+(Paths mentioned below must be typed using the keyboard and selected from the auto-suggested paths; direct copy and paste will not be recognized by Visual Studio! )
 
-#### Step 2: Build
+1. Under `Solution Explorer` window, right click on `GameEngineLib` and click on `Properties`
 
-1. Right click on `GameEngineLib` and select `Build`. Build it first: `SnakeGame` and `SpaceInvader` link against it but are not marked as depending on it in the solution.
-2. Then build the game projects, or use `Build` —> `Build Solution`.
+2. `VC++ Directories` —> `Include Directories`
 
-All outputs go to `x64\Debug\` in the repository root.
+​		i. Click the dropdown arrow and select `<Edit...>`
 
-#### Step 3: Copy the runtime DLLs
+​		ii. Add `..\include`, `..\Resources\Libs\ZeroMQ\include` and `..\Resources\Libs\SDL2-2.30.6\include`
 
-The executables need these DLLs next to them. Copy them into `x64\Debug\` once:
+​    		iii. Click Apply
 
-- `Resources\Libs\SDL2-2.30.6\lib\x64\SDL2.dll`
-- `Resources\Libs\ZeroMQ\lib\libzmq-mt-4_3_5.dll`
+3. `VC++ Directories` —> `Library Directories`
 
-#### Step 4: Run
+​		i. Click the dropdown arrow and select `<Edit...>` 
 
-Double click the corresponding `.exe` in `x64\Debug\`. For the networked game, start `Server.exe` first, then one or more `Client.exe`.
+​		ii. Add `..\Resources\Libs\ZeroMQ\lib` and `..\Resources\Libs\SDL2-2.30.6\lib\x64`
+
+​    		iii. Click Apply and OK
+
+#### Step 3: Configure the game projects (All other projects except the GameEngine)
+
+For each game project, first repeat the same operations as with the Game Engine before, and then add one additional step as described below.
+
+`Linker` —> `Input` —> `Additional Dependencies`
+
+​		i. Copy and paste: `GameEngineLib.lib;SDL2.lib;SDL2main.lib;libzmq-mt-4_3_5.lib;Shell32.lib`
+
+​		ii. Click Apply and OK
+
+#### Step 4: Compile and run all the game projects
+
+1. Right click on each project and select `Build`;
+
+2. Open the folder and navigate to: `x64\Debug` (in the repository root);
+
+3. Double click the corresponding `.exe` file.
 
