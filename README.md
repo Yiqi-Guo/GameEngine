@@ -1,4 +1,4 @@
-# CSC581-Yiqi Guo-Personal Game
+# Personal Game Engine
 
 ##### **Preface:**
 
